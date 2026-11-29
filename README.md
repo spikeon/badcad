@@ -1,5 +1,16 @@
 # badcad
 
+> **badcad-occt** is a fork of [wrongbad/badcad](https://github.com/wrongbad/badcad) on PyPI. It adds an exact
+> OCCT engine (`set_engine("occt")`) for true STEP files, fillets, chamfers, sweeps, and lofts. The import name is
+> still `badcad`.
+>
+> ```bash
+> pip install "badcad-occt[occt]"
+> ```
+>
+> The extras are `occt` (the exact engine), `text` (pycairo), `svg` (svgelements), and `all`.
+
+
 a jupyter based cad workflow
 
 most of the hard work is done by
