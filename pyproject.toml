@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "badcad-occt"
-version = "0.2.0"
+version = "0.2.1"
 description = "badcad (CSG for Python) with an exact OCCT engine: true STEP files, fillets, chamfers, sweeps, and lofts"
 readme = "README.md"
 license = "MIT"
