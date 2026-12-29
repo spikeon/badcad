@@ -1095,9 +1095,12 @@ def circle(r):
 
 
 def to_polygons(shape):
-    """The loops of a 2D shape as point arrays: outlines counterclockwise, holes clockwise."""
+    """The loops of a 2D shape as point arrays: outlines counterclockwise, holes clockwise.
+    Each face has one outline. An island in a hole is a face of its own, so its outline is
+    counterclockwise too."""
     out = []
     for f in faces(shape):
+        loops = []
         for w in _explore(f, TopAbs_WIRE):
             pts = []
             for e in _wire_edges(TopoDS.Wire(w)):
@@ -1109,14 +1112,13 @@ def to_polygons(shape):
                     seg = seg[::-1]
                 pts += [(p.X(), p.Y()) for p in seg[:-1]]
             if len(pts) >= 3:
-                out.append(np.array(pts))
-    # orient: the largest |area| loop of each face is the outline
-    fixed = []
-    for l in out:
-        hole = any(_inside(l[0], o) and abs(_signed_area(o)) > abs(_signed_area(l)) for o in out if o is not l)
-        a = _signed_area(l)
-        fixed.append(l[::-1] if (a > 0) == hole else l)
-    return fixed
+                loops.append(np.array(pts))
+        # orient: the loop of the face with the largest |area| is the outline
+        areas = [_signed_area(l) for l in loops]
+        outline = max(range(len(loops)), key=lambda i: abs(areas[i]), default=None)
+        for i, l in enumerate(loops):
+            out.append(l if (areas[i] > 0) == (i == outline) else l[::-1])
+    return out
 
 
 def _wire_edges(w):
